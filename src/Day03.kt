@@ -96,43 +96,55 @@ class Day03 {
                     return@forEachIndexed
                 }
 
-                println("Found tree at $rowIndex, $colIndex")
+//                println("Found tree at $rowIndex, $colIndex")
 
                 for(i in rowIndex ..< trees.size) {
                     val rowDelta = i - rowIndex
-                    var startingIndex = colIndex + rowDelta + 1
+                    var startingIndex = colIndex + 1
                     val currentRow = trees[i]
                     do {
                         var nearestTreeInRow = findNearestTreeInRow(currentRow.toList(), startingIndex)
                         if(nearestTreeInRow == -1) {
-                            println("Found no tree at row $i")
+//                            println("Found no tree at row $i")
                             startingIndex = -1
                         } else {
-                            println("Nearest tree in row: ${i}, column: ${nearestTreeInRow}; ${trees[i][nearestTreeInRow + startingIndex]}")
+//                            println("Nearest tree in row: ${i}, column: ${nearestTreeInRow}; ${trees[i][nearestTreeInRow + startingIndex]}")
                             nearestTreeInRow += startingIndex
-                            println("Real nearest tree index $nearestTreeInRow")
+//                            println("Real nearest tree index $nearestTreeInRow")
 
                             val colDelta = nearestTreeInRow - colIndex
                             val originalDelta = colDelta + rowDelta
+
+                            val bRow = i
+                            val bCol = nearestTreeInRow
+
                             try {
-                                println("\t[${rowIndex + originalDelta + rowDelta}][${nearestTreeInRow - rowDelta}]")
-                                println("\t[${rowIndex + originalDelta - rowDelta}][${colIndex - rowDelta}]")
+                                // Search for point D in Square ABCD
+                                val dRow = bRow + colDelta
+                                val dCol = bCol - rowDelta
+
+                                // Search for point C in Square ABCD
+                                val cRow = dRow - rowDelta
+                                val cCol = dCol - colDelta
+
+//                                println("\t[${dRow}][${dCol}]")
+//                                println("\t[${cRow}][${cCol}]")
                                 if (
-                                    trees[rowIndex + colDelta + rowDelta + 1][nearestTreeInRow - rowDelta] == '#' &&
-                                    trees[rowIndex + colDelta + rowDelta - 1][colIndex] == '#'
+                                    trees[dRow][dCol] == '#' &&
+                                    trees[cRow][cCol] == '#'
                                 ) {
-                                    println("Incrementing")
+//                                    println("Incrementing")
                                     squaresList.add(listOf(
                                         Pair(rowIndex, colIndex),
-                                        Pair(rowIndex, nearestTreeInRow),
-                                        Pair(rowIndex + colDelta + rowDelta + 1, nearestTreeInRow - rowDelta),
-                                        Pair(rowIndex + colDelta + rowDelta - 1, colIndex - rowDelta)
+                                        Pair(bRow, bCol),
+                                        Pair(dRow, dCol),
+                                        Pair(cRow, cCol)
                                     ))
                                     squares++
                                 }
-                                print("Moving starting index from $startingIndex")
+//                                print("Moving starting index from $startingIndex")
                                 startingIndex = nearestTreeInRow + 1
-                                println(" to $startingIndex")
+//                                println(" to $startingIndex")
                             } catch (e: IndexOutOfBoundsException) {
                                 startingIndex = -1
                             }
@@ -165,5 +177,5 @@ class Day03 {
     val input = readInput("Day03")
 
 //    part1(testInput).println()
-    part2(testInput).println()
+    part2(input).println()
 }
